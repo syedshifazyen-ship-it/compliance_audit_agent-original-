@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+groq
+pypdf
+bcrypt
+pyjwt
+reportlab
+hindsight-client==1.3.2

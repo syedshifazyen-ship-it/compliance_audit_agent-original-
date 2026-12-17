@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+backend/.env
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Database (only if you use a local file)
+*.db
+*.sqlite3
+# Uploaded user files
+backend/uploads/

@@ -18,8 +18,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Compliance & Audit Agent", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"],
-                   allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "https://compliance-audit-agent-original-1.onrender.com"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 init_db()
 for r in (auth, documents, compliance, dashboard, memory, assistant, reports, policies):

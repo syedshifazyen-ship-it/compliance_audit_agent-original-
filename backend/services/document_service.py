@@ -85,22 +85,17 @@ def process_document(company_id: int, document_id: int) -> dict:
                 conn.execute(
                     "INSERT INTO findings "
                     "(company_id, document_id, page, title, description, severity, "
-                    "risk_score, risk_level, status, due_date, created_at, updated_at) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?)",
+                    "risk_score, risk_level, status, due_date, created_at, updated_at, seen_before) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)",
                     (
-                        company_id,
-                        document_id,
-                        item["page"],
-                        item["title"],
-                        item["description"],
-                        item["severity"],
-                        risk["risk_score"],
-                        risk["risk_level"],
-                        risk["due_date"],
-                        now,
-                        now
-                    )
+                        company_id, document_id, item["page"], item["title"],
+                        item["description"], item["severity"],
+                        risk["risk_score"], risk["risk_level"], risk["due_date"],
+                        now, now,
+                        1 if item.get("seen_before") else 0,
+                    ),
                 )
+
 
             conn.execute(
                 "UPDATE documents SET status = 'analyzed' "

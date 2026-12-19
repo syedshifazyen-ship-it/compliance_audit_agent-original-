@@ -52,7 +52,15 @@ def init_db():
         path TEXT NOT NULL,
         created_at TEXT NOT NULL
     );
+    
+
     """)
+
+    # Migration: add seen_before to existing databases
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(findings)").fetchall()]
+    if "seen_before" not in cols:
+        conn.execute("ALTER TABLE findings ADD COLUMN seen_before INTEGER NOT NULL DEFAULT 0")
+    
     conn.commit()
     conn.close()
 

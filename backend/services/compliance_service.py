@@ -7,7 +7,7 @@ from db import get_conn
 
 BASE_SQL = """
 SELECT f.id, f.document_id, d.filename, f.page, f.title, f.description,
-       f.severity, f.risk_score, f.risk_level, f.status, f.due_date
+       f.severity, f.risk_score, f.risk_level, f.status, f.due_date,f.seen_before
 FROM findings f
 JOIN documents d ON d.id = f.document_id
 WHERE f.company_id = ?
